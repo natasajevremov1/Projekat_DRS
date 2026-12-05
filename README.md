@@ -8,12 +8,11 @@ This project is a web application that simulates a flight booking and management
 
 Note: the backend services are hosted on Render's free tier, so the first request after a period of inactivity may take 30–60 seconds to wake up.
 
-Email notifications (role changes, flight cancellations) are sent via Resend on a free, unverified account, which only allows delivery to the developer's own email address. Emails won't be received by other test accounts.
+Email notifications (such as flight cancellation notifications) are sent through Resend using a free, unverified account. Email delivery is currently restricted to the developer's own verified email address, so other demo accounts may not receive notifications.
 
 **Test accounts:**
-- Admin: `admin` / `demo1234`
 - Manager: `username` / *(change password via Edit Profile)*
-- User: `natasajevremov02@gmail.com` / *(change password via Edit Profile)*
+- User: `test@gmail.com` / *(password:123)*
 
 ## Features
 
@@ -32,6 +31,9 @@ Email notifications (role changes, flight cancellations) are sent via Resend on 
 - Backend: Python Flask
 - Two PostgreSQL databases (users & flights)
 - REST API + WebSocket communication
+  
+The services communicate through REST APIs, while WebSockets provide real-time updates to connected clients.
+JWT tokens are uset to authenticate requests and carry user identity and role information between services.
 
 ## User Capabilities
 
@@ -40,6 +42,18 @@ Email notifications (role changes, flight cancellations) are sent via Resend on 
 - View purchased flights
 - Rate completed flights
 
+## Manager Capabilites
+
+- Create and submit new flights for approval.
+- Manage flights they have submitted.
+- Review rejected flights and make corrections before resubmitting them.
+
+## Admin
+- Reviewing and approving submitted flights.
+- Accepting and rejecting flights and providing reasons.
+- Managing users and their roles.
+- Managing flight-related administrative operations.
+   
 ## Technologies
 
 - Python (Flask)
