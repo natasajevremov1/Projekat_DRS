@@ -10,8 +10,12 @@ Note: the backend services are hosted on Render's free tier, so the first reques
 
 Email notifications (such as flight cancellation notifications) are sent through Resend using a free, unverified account. Email delivery is currently restricted to the developer's own verified email address, so other demo accounts may not receive notifications.
 
+Newly created flights are submitted for administrator approval and are not visible to users until approved.
+
+If a flight is rejected, the Manager can review the rejection reason, make the necessary corrections, and resubmit it for approval.
+
 **Test accounts:**
-- Manager: `username` / *(change password via Edit Profile)*
+- Manager: `demo.manager@gmail.com` / *(password: 6FLyUkKJ33V$dF_la!)*
 - User: `test@gmail.com` / *(password:123)*
 
 ## Features
